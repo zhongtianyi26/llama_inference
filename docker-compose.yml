@@ -1,0 +1,20 @@
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: llama-cpu-service
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/models
+    environment:
+      - LLAMA_CACHE=/models
+      - HF_ENDPOINT=${HF_ENDPOINT}
+    # 动态引用 .env 中的变量
+    command: >
+      --hf-repo ${HF_REPO}
+      --hf-file ${HF_FILE}
+      --host 0.0.0.0
+      --port 8080
+      -c ${CTX_SIZE}
+      --threads ${THREADS}
