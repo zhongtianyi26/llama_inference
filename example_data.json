@@ -1,6 +1,6 @@
 {
     "messages": [
       {"role": "system", "content": "你是一个有用的助手。"},
-      {"role": "user", "content": "请用简短的话解释一下什么是Docker。"}
+      {"role": "user", "content": "为什么陨石总是掉在陨石坑里?"}
     ]
-}
+} 

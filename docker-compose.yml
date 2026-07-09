@@ -13,8 +13,9 @@ services:
     # 动态引用 .env 中的变量
     command: >
       --hf-repo ${HF_REPO}
-      --hf-file ${HF_FILE}
       --host 0.0.0.0
       --port 8080
       -c ${CTX_SIZE}
       --threads ${THREADS}
+      --mlock
+      --image-min-tokens 1024
